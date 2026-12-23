@@ -1,0 +1,83 @@
+{
+  "name": "framesense",
+  "displayName": "FrameSense",
+  "version": "0.1.0",
+  "publisher": "framesense-local",
+  "private": true,
+  "description": "Schema-aware Polars and Altair column completions for Python and Jupyter.",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Data Science"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:python"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "framesense.refresh",
+        "title": "FrameSense: Refresh Notebook Schemas"
+      }
+    ],
+    "configuration": {
+      "title": "FrameSense",
+      "properties": {
+        "framesense.uvPath": {
+          "type": "string",
+          "default": "uv",
+          "scope": "machine",
+          "description": "Path to the uv executable."
+        },
+        "framesense.fileMetadata.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Inspect local file headers and Parquet metadata."
+        },
+        "framesense.fileMetadata.allowExternalPaths": {
+          "type": "boolean",
+          "default": false,
+          "scope": "machine",
+          "description": "Also allow local files outside the workspace."
+        },
+        "framesense.jupyter.liveInspection": {
+          "type": "boolean",
+          "default": false,
+          "scope": "machine",
+          "description": "Allow Refresh Notebook Schemas to inspect existing Polars DataFrames in an idle Python kernel."
+        },
+        "framesense.staticTracing.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Trace supported Polars operations to infer columns."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-dependencies --allow-missing-repository",
+    "test": "npm run build && uv run --project engine --frozen pytest -q tests",
+    "test:host": "npm run build && node tests/run-host.cjs",
+    "test:kernel": "uv run --project engine --frozen --with ipykernel python tests/live_kernel.py",
+    "watch": "tsc --watch --preserveWatchOutput",
+    "dev": "npm run build && node scripts/dev.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "^1.96.0",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^3.9.2",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  }
+}

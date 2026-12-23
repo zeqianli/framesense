@@ -1,0 +1,7 @@
+**/*
+!package.json
+!README.md
+!out/*.js
+!engine/*.py
+!engine/uv.lock
+!engine/pyproject.toml

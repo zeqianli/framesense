@@ -1,0 +1,9 @@
+node_modules/
+out/
+.vscode-test/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.vsix
+.DS_Store
